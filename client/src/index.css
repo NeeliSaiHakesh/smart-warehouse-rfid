@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary-blue: 77 163 255; /* #4da3ff */
+    --bg-start: 230 244 255; /* #e6f4ff */
+    --bg-end: 248 251 255; /* #f8fbff */
+    --glass-bg: 255 255 255; /* base for rgba */
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply min-h-screen m-0 bg-gradient-to-br from-[rgb(var(--bg-start))] to-[rgb(var(--bg-end))] text-slate-900 antialiased;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Poppins",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-sky-300/70 rounded-full;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/55 border border-white/30 shadow-[0_10px_30px_rgba(0,0,0,0.08)] rounded-[20px] backdrop-blur-[14px] transition-transform transition-shadow duration-300 ease-out;
+  }
+
+  .glass-card-hover {
+    @apply hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(0,0,0,0.12)] hover:bg-white/70;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-sky-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-sky-600 hover:shadow-[0_10px_25px_rgba(56,189,248,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-white/40 bg-white/20 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:bg-white/40 hover:shadow-[0_8px_20px_rgba(148,163,184,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300;
+  }
+}
